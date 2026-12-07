@@ -1,0 +1,152 @@
+/*
+ Theme Name:   Performance Decorative Concrete
+ Description:  Child Theme
+ Author:       Davis Construction Marketing
+ Template:     Divi
+ Version:      2.0.0
+ Text Domain:  divi-child
+ */
+
+.et_pb_column_4_tb_body{
+	background-color:transparent !important;
+}
+#divi-overlay-container-104 {
+  width: 100% !important;
+}
+
+.quote {
+  width: 32%;
+  margin-right: 2%;
+  padding: 30px;
+  border-radius: 5px;
+  background: #fff;
+  float: left;
+}
+.quote:nth-last-child(1) {
+  margin-right: 0;
+}
+.quote h3 {
+  color: #005277 !important;
+  font-weight: 300 !important;
+}
+
+#main-content .container:before {
+  display: none !important;
+}
+.half {
+  width: 48%;
+  margin-right: 2%;
+  float: left;
+  margin-top: 10px;
+}
+.half:nth-last-child(1) {
+  margin-right: 0 !important;
+}
+.third {
+  width: 32%;
+  margin-right: 2%;
+  float: left;
+  margin-top: 10px;
+}
+.third:nth-last-of-type(1) {
+  margin-right: 0 !important;
+}
+.fourth {
+  width: 18%;
+  margin-right: 2%;
+  float: left;
+  margin-top: 10px;
+}
+.fourth:nth-last-of-type(1) {
+  margin-right: 0 !important;
+}
+
+#sidebar {
+  width: 30.875% !important;
+}
+#left-area {
+  width: 69.125% !important;
+}
+
+
+/** Widget CSS **/
+.widgettitle {
+  font-size: 14px !important;
+}
+.et_pb_widget ul {
+  margin-lefT: 0 !important;
+}
+.et_pb_widget ul li {
+  padding: 0px 0 0 0;
+  margin-bottom: 0 !important;
+}
+.et_pb_widget ul li a {
+  font-size: 14px !important;
+}
+.et_pb_widget ul li:nth-last-child(1) {
+  border: 0 none;
+}
+
+.three {
+  float: left;
+  width: 33.2%;
+  margin-right: 0;
+  clear: none !important;
+  margin-bottom: 20px;
+}
+.three:nth-last-of-type(1) {
+  float: left;
+  width: 32%;
+  clear: none;
+  padding-right: 0;
+}
+.two {
+  float: left;
+  width: 50%;
+  clear: none !important;
+}
+.two:nth-last-of-type(1) {
+  float: left;
+  width: 49%;
+  padding-right: 0;
+  clear: none;
+}
+.three input, .two input {
+  width: 100% !important;
+}
+
+div#quote {
+    display: none !important;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu ul li a{
+	font-size:16px !important;
+}
+
+.et_pb_section_video_on_hover .et_pb_main_blurb_image {
+    margin-left: -15px;
+    margin-top: 7px;
+}
+
+.gform_footer .gform_button {
+    background: #406ba6;
+    border: unset;
+    color: #fff;
+    padding: 5px 15px;
+    font-size: 16px;
+}
+#gform_fields_1 select, #gform_fields_1 input {
+    width: 100% !important;
+    border: 1px solid #000 !important;
+}
+@media only screen and (max-width: 600px) {
+
+	
+	.et_pb_text_0_tb_body h1 {
+    font-size: 18px;
+}
+	
+	.et_pb_text_0_tb_body {
+    margin-bottom: 40px !important;
+}
+}

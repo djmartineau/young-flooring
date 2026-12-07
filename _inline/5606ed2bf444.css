@@ -1,0 +1,4 @@
+
+.gform_footer.top_label, .gform_footer { flex-wrap: wrap !important; }
+.gform_footer > .yf-static-note { flex: 0 0 100% !important; width: 100% !important; box-sizing: border-box; order: -1; }
+.gform_button[disabled] { opacity: .55; cursor: not-allowed; }
