@@ -1,0 +1,143 @@
+/* Young Flooring brand overrides (Forrest's new logo palette)
+   Navy  #071845  - brand docs (Young_Flooring_Mission.pdf / Systems_and_Colors.pdf headers & bars)
+   Navy  #04134c  - logo wordmark "YOUNG"
+   Royal #1e28ac  - logo "RESINOUS FLOORING SOLUTIONS"
+   Red   #f92a0b  - logo "FLOORING" / swoosh
+   Replaces the old light-blue accent palette (#2194ce, #406ba6, #a0acb8, #6d6f97). */
+
+/* ---------- Header ---------- */
+div.et_pb_section.et_pb_section_0_tb_header {
+  background-color: #071845 !important;
+  background-image: linear-gradient(90deg, #04134c 0%, #071845 50%, #0b2160 100%) !important;
+}
+.et_pb_column_0_tb_header { background-color: #071845 !important; }
+.et_pb_column_1_tb_header {
+  background-color: #0d2466 !important;
+  box-shadow: 0px 2px 18px -3px rgba(0, 8, 40, 0.85) !important;
+}
+.et_pb_sticky .et_pb_column_1_tb_header { box-shadow: 0px 2px 18px -3px rgba(0, 8, 40, 0.85) !important; }
+.et_pb_column_2_tb_header {
+  background-color: #071845 !important;
+  background-image: linear-gradient(90deg, #071845 0%, #0b2160 100%) !important;
+}
+
+/* New logo sizing (wide 4.08:1 wordmark) */
+.et_pb_image_0_tb_header img.yf-logo { width: 100% !important; max-width: 270px !important; height: auto !important; padding: 0 8px !important; box-sizing: border-box !important; }
+.et_pb_image_0_tb_footer img.yf-logo { width: 100% !important; max-width: 300px !important; height: auto !important; }
+@media only screen and (max-width: 980px) {
+  .et_pb_image_0_tb_header img.yf-logo { max-width: 200px !important; }
+  .et_pb_image_0_tb_footer img.yf-logo { max-width: 260px !important; }
+}
+@media only screen and (max-width: 767px) {
+  .et_pb_image_0_tb_header img.yf-logo { max-width: 150px !important; }
+}
+
+/* COST CALCULATOR: white text + white outline on navy */
+body #page-container .et_pb_section .et_pb_button_0_tb_header {
+  color: #ffffff !important;
+  border-width: 2px !important;
+  border-color: #ffffff !important;
+  border-style: solid !important;
+  background-image: none !important;
+  background-color: transparent !important;
+}
+body #page-container .et_pb_section .et_pb_button_0_tb_header:hover {
+  background-color: #f92a0b !important;
+  border-color: #f92a0b !important;
+  color: #ffffff !important;
+}
+/* Call Us */
+body #page-container .et_pb_section .et_pb_button_1_tb_header {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+body #page-container .et_pb_section .et_pb_button_1_tb_header:hover {
+  background-color: #f92a0b !important;
+  border-color: #f92a0b !important;
+}
+
+/* Mobile menu */
+.et_mobile_menu { background-color: #071845 !important; border-color: #f92a0b !important; }
+.et_mobile_menu li a { color: #ffffff !important; }
+.et_mobile_menu li a:hover, .et_mobile_menu .current-menu-item > a { color: #f92a0b !important; }
+
+/* ---------- Links & text accents ---------- */
+a { color: #071845; }
+.et_pb_bg_layout_light a, p a { color: #071845; }
+[style*="color:#2194ce"], [style*="color: #2194ce"] { color: #071845 !important; }
+[style*="color: #406ba6"], [style*="color:#406ba6"] { color: #1e28ac !important; }
+div[style*="border:2px solid #2194ce"] { border-color: #071845 !important; }
+.yf-static-note a { color: #071845 !important; }
+
+/* ---------- Buttons (content) ---------- */
+body #page-container .et_pb_button { border-color: #071845; }
+
+/* ---------- Body sections / cards / steps (page-scoped: generic Divi class numbers repeat across pages) ---------- */
+/* Home: gradient band under hero + service cards (#2094ce) + steps (#2094ce / #6497ef headers) */
+body.page-id-105 .et_pb_row_0 { background-image: linear-gradient(1deg, #071845 3%, #0b2160 67%) !important; }
+body.page-id-105 .et_pb_column_2, body.page-id-105 .et_pb_column_3, body.page-id-105 .et_pb_column_4,
+body.page-id-105 .et_pb_column_5, body.page-id-105 .et_pb_column_6, body.page-id-105 .et_pb_column_7 {
+  background-color: #071845 !important; border-top-color: #f92a0b !important;
+}
+body.page-id-105 .et_pb_column_11, body.page-id-105 .et_pb_column_12, body.page-id-105 .et_pb_column_13 {
+  background-color: #071845 !important; border-top-color: #f92a0b !important;
+}
+body.page-id-105 .et_pb_column_11:hover, body.page-id-105 .et_pb_column_12:hover, body.page-id-105 .et_pb_column_13:hover { border-top-color: #f92a0b !important; }
+body.page-id-105 .et_pb_text_6, body.page-id-105 .et_pb_text_7, body.page-id-105 .et_pb_text_8 { background-color: #1e28ac !important; }
+body.page-id-105 .et_pb_column_8 { background-image: linear-gradient(256deg, #0b2160 13%, #071845 62%) !important; }
+body.page-id-105 .et_pb_column_9 { background-color: #071845 !important; }
+body.page-id-105 .et_pb_row_4 { background-color: #071845 !important; }
+body.page-id-105 div.et_pb_section.et_pb_section_5 { background-image: linear-gradient(344deg, #071845 0%, #0b2160 76%) !important; }
+body.page-id-105 div.et_pb_section.et_pb_section_6 { background-image: linear-gradient(194deg, #071845 14%, #0b2160 100%) !important; }
+body.page-id-105 .et_pb_section_9.et_pb_section { background-color: #071845 !important; }
+body.page-id-105 .et_pb_column_23 { background-color: #0d2466 !important; }
+body.page-id-105 .et_pb_column_24, body.page-id-105 .et_pb_column_25, body.page-id-105 .et_pb_column_26 { background-color: #071845 !important; }
+
+/* ---------- Footer (theme builder, all pages) ---------- */
+div.et_pb_section.et_pb_section_0_tb_footer { background-image: linear-gradient(93deg, #0b2160 3%, #071845 95%) !important; }
+.et_pb_section_2_tb_footer.et_pb_section { background-color: #04134c !important; }
+.et_pb_column_8_tb_footer { background-color: #0d2466 !important; }
+body #page-container .et_pb_section .et_pb_button_0_tb_footer,
+body #page-container .et_pb_section .et_pb_button_1_tb_footer { background-color: #f92a0b !important; color: #ffffff !important; }
+
+/* ---------- Dropdown menus ---------- */
+.et_pb_menu_0_tb_header.et_pb_menu .nav li ul, .nav li ul { background-color: #071845 !important; border-color: #f92a0b !important; }
+.nav li ul li a { color: #ffffff !important; }
+.nav li ul li a:hover { color: #f92a0b !important; }
+
+/* ---------- Links, heading accents, icons ---------- */
+a { color: #071845; }
+.et_pb_text a, .et_pb_blurb_description a, .et_pb_post_content a { color: #1e28ac; }
+.et_pb_bg_layout_dark a { color: #ffffff; }
+.et-pb-icon { }
+.et_pb_blurb .et-pb-icon { color: #1e28ac; }
+.et_pb_bg_layout_dark .et-pb-icon { color: #ffffff; }
+.et_pb_divider:before { border-top-color: #1e28ac !important; }
+.gform_footer .gform_button { background: #071845 !important; color: #ffffff !important; }
+.et_pb_toggle_close, .et_pb_accordion_0_tb_body .et_pb_toggle_close { background-color: #071845 !important; }
+
+/* ---------- Contrast fixes on dark navy areas ---------- */
+/* Accent words in the band under the hero (inline #406ba6) -> brand red */
+body.page-id-105 .et_pb_row_0 [style*="color: #406ba6"], body.page-id-105 .et_pb_row_0 [style*="color:#406ba6"] { color: #f92a0b !important; }
+/* Light-blue accent text (#6497ef) on light backgrounds -> royal; on navy columns -> white */
+h1, h2, h3, h4, h5, h6, p, span, div { }
+body.page-id-105 .et_pb_column_8 h3, body.page-id-105 .et_pb_column_8 .et_pb_text_inner h3 { color: #ffffff !important; }
+/* Icons (ETmodules / Font Awesome) on navy backgrounds -> white, circle bg royal */
+.et-pb-icon { }
+body .et_pb_bg_layout_dark .et-pb-icon, body.page-id-105 .et_pb_column_8 .et-pb-icon,
+body.page-id-105 .et_pb_column_11 .et-pb-icon, body.page-id-105 .et_pb_column_12 .et-pb-icon, body.page-id-105 .et_pb_column_13 .et-pb-icon,
+body.page-id-105 .et_pb_section_9 .et-pb-icon, .et_pb_section_0_tb_footer .et-pb-icon { color: #ffffff !important; }
+
+/* Light-blue accent headings (#6497ef) on white -> royal blue */
+body .et_pb_text h3, body .et_pb_text h2 { }
+body.page-id-105 .et_pb_section_2 h3, body.page-id-105 .et_pb_section_4 h3, body.page-id-105 .et_pb_section_7 h3,
+body.page-id-105 .et_pb_section_2 span[style*="6497"], body.page-id-105 .et_pb_text_1 span { }
+/* Before/after slider handles */
+.ds_before_after_slider_handle { background: #071845 !important; border-color: #ffffff !important; }
+.ds_before_after_slider_handle::before, .ds_before_after_slider_handle::after { background: #ffffff !important; }
+.ds_before_after_slider_label::before { background-color: #071845 !important; }
+/* Footer links (dark navy footer) */
+.et_pb_section_0_tb_footer a, footer a { color: #ffffff !important; }
+.et_pb_section_0_tb_footer a:hover, footer a:hover { color: #f92a0b !important; }
+/* Testimonial cards check icons */
+body.page-id-105 .et_pb_column_24 .et-pb-icon, body.page-id-105 .et_pb_column_25 .et-pb-icon, body.page-id-105 .et_pb_column_26 .et-pb-icon { color: #ffffff !important; }
