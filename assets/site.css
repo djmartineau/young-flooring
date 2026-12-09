@@ -205,7 +205,7 @@
 }
 .yf-hero-copy h1 {
   color: #fff;
-  font-size: clamp(42px, 5vw, 68px);
+  font-size: clamp(36px, 4vw, 56px);
   margin: 0 0 16px;
 }
 .yf-hero-copy p { color: var(--soft); margin: 0 0 8px; max-width: 38ch; }

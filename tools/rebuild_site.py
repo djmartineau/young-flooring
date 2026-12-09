@@ -172,8 +172,8 @@ def home(prefix: str) -> str:
     <section class="yf-hero" aria-label="Introduction">
       <div class="yf-hero-copy">
         <span class="yf-dash" aria-hidden="true"></span>
-        <h1>Industrial and commercial flooring, based in Kentucky.</h1>
-        <p>Young Flooring installs resinous floors for plants, kitchens, and businesses across Kentucky, Ohio, Indiana, and North Carolina.</p>
+        <h1>Industrial &amp; Commercial Epoxy Flooring Specialists</h1>
+        <p>Professional installation of high-performance resinous flooring systems for businesses across Kentucky, Ohio, Indiana, and North Carolina.</p>
         <div class="yf-hero-actions">
           <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Start with a free walkthrough</a>
           <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
