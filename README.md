@@ -1,22 +1,34 @@
-# Young Flooring website (temporary static copy)
+# Young Flooring
 
 Live: https://djmartineau.github.io/young-flooring/
 
-This is a static HTML export of the original WordPress/Divi site (backup from April 2025).
-There is no build step: edit the HTML/CSS files directly, commit, and push to `main`.
-GitHub Pages republishes automatically within a minute or two.
+Industrial resinous flooring site for Young Flooring. The home, about, systems, and contact pages are plain HTML in the current brand. Older posts keep their original article body and use the same header and footer.
 
-## Layout
-- `index.html`: home page. Every other page is `<page-name>/index.html` (e.g. `about-us/index.html`).
-- `_inline/`: CSS pulled out of the WordPress pages. **Required**; don't delete.
-- `_inline/yf-brand.css`: brand overrides (logo sizing, colors). Linked on every page.
-- `wp-content/`: theme files, fonts, and images (logos are in `wp-content/uploads/2023/06/`).
-- Links are relative so the site works under the `/young-flooring/` path. Keep new links relative (no leading `/`).
+## Edit
+
+- Home: `index.html`
+- About: `about-us/index.html`
+- Systems and colors: `services/index.html`
+- Contact: `contact-us/index.html`
+- Shared styles: `assets/site.css`
+- Header menu script: `assets/nav.js`
+- Logo: `assets/logo-light.png` on the navy header, `assets/logo-color.png` on white
+
+There is no build step for day-to-day edits. Change the HTML or CSS, commit, and push to `main`. GitHub Pages republishes within a minute or two.
+
+Links stay relative (no leading `/`) so the site works under `/young-flooring/`.
+
+`tools/rebuild_site.py` rewrites the four main pages and can reapply the header and footer to older pages. Run it only when the shared chrome changes. It skips pages that already have the new header.
 
 ## Brand
-- Navy #071845, logo navy #04134c, royal #1e28ac, red #f92a0b
-- Business name is "Young Flooring" (never "Young's").
+
+- Navy `#071845`, logo navy `#04134c`, red `#f92a0b`
+- Page background is white. The header, hero panel, and call-to-action bars are navy. Cards are `#eef3f8`.
+- Business name is Young Flooring.
 - Contact: Clay, (502) 554-6422, clay@youngfloorings.com
 
-## Branches
-- `rebrand-colors`: unfinished work restyling the site to the new navy/red palette. Review it before merging into `main`.
+The photos on the new pages are the illustrative rooms from the mission and systems sheets. Color chips are named to match those sheets and are not physical samples.
+
+## Older pages
+
+Blog posts, service-area pages, the catalog, and the older coating pages still use the exported WordPress layout under the new header and footer. They are not linked from the main menu.
