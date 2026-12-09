@@ -281,7 +281,7 @@ def home(prefix: str) -> str:
         ("Patios", "services/patio-coatings/index.html", PHOTO["patio"], "Coated concrete patio path through landscaping",
          "Slip-resistant coatings for patios and walkways that hold up to sun, rain, and freeze-thaw."),
         ("Custom logos", "services/commercial-coatings/index.html", PHOTO["retail_decal"], "Skay Discothèque logo set into a gray flake floor",
-         "Your logo or design set right into the floor. We did this one for Skay Discothèque."),
+         "Your logo or design set right into the floor for shops, clubs, and showrooms."),
         ("Driveways and lots", "services/driveway-coatings/index.html", PHOTO["parking"], "Coated parking area with yellow lines and a direction arrow",
          "Coatings and line striping for driveways, parking areas, and other concrete that takes cars and weather."),
     ]
