@@ -9,6 +9,8 @@ Industrial resinous flooring site for Young Flooring. The home, about, systems, 
 - Home: `index.html`
 - About: `about-us/index.html`
 - Systems and colors: `services/index.html`
+- Service areas: `service-areas/` (Kentucky, Ohio, Indiana, North Carolina)
+- Cost calculator: `calculate-floor-cost/index.html`
 - Contact: `contact-us/index.html`
 - Shared styles: `assets/site.css`
 - Header menu script: `assets/nav.js`
@@ -24,8 +26,8 @@ Links stay relative (no leading `/`) so the site works under `/young-flooring/`.
 
 - Navy `#071845`, logo navy `#04134c`, red `#f92a0b`
 - Page background is white. The header, hero panel, and call-to-action bars are navy. Cards are `#eef3f8`.
-- Business name is Young Flooring.
-- Contact: Clay, (502) 554-6422, clay@youngfloorings.com
+- Business name is Young Flooring. Kentucky is the home state. Ohio, Indiana, and North Carolina are also on the schedule.
+- Contact: Clay, (502) 554-6422, clay@youngfloorings.com. Calculator requests also go to damian@youngfloorings.com.
 
 The photos on the new pages are the illustrative rooms from the mission and systems sheets. Color chips are named to match those sheets and are not physical samples.
 

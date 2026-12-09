@@ -6,12 +6,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-NAV = [
-    ("home", "Home", "index.html"),
-    ("about", "About", "about-us/index.html"),
-    ("systems", "Systems", "services/index.html"),
-    ("contact", "Contact", "contact-us/index.html"),
-    ("blog", "Blog", "blog/index.html"),
+SERVICES = [
+    ("Systems", "services/index.html"),
+    ("Commercial coatings", "services/commercial-coatings/index.html"),
+    ("Garage coatings", "services/garage-coatings/index.html"),
+    ("Patio coatings", "services/patio-coatings/index.html"),
+    ("Pool deck coatings", "services/pool-deck-coatings/index.html"),
+    ("Driveway coatings", "services/driveway-coatings/index.html"),
+    ("Basement coatings", "services/basement-coatings/index.html"),
+]
+AREAS = [
+    ("Kentucky", "service-areas/kentucky/index.html"),
+    ("Ohio", "service-areas/ohio/index.html"),
+    ("Indiana", "service-areas/indiana/index.html"),
+    ("North Carolina", "service-areas/north-carolina/index.html"),
 ]
 
 REBUILT = {
@@ -19,6 +27,12 @@ REBUILT = {
     "about-us/index.html",
     "services/index.html",
     "contact-us/index.html",
+    "service-areas/index.html",
+    "service-areas/kentucky/index.html",
+    "service-areas/ohio/index.html",
+    "service-areas/indiana/index.html",
+    "service-areas/north-carolina/index.html",
+    "calculate-floor-cost/index.html",
 }
 
 STRUCTURAL = {
@@ -41,7 +55,9 @@ def active_for(rel: str) -> str:
     if top == "about-us":
         return "about"
     if top == "services":
-        return "systems"
+        return "services"
+    if top == "service-areas":
+        return "areas"
     if top == "contact-us":
         return "contact"
     if top in STRUCTURAL or top.startswith("calculate") or top.startswith("thank-you"):
@@ -49,21 +65,37 @@ def active_for(rel: str) -> str:
     return "blog"
 
 
+def dropdown(prefix: str, label: str, href: str, items: list[tuple[str, str]], current: bool) -> str:
+    marked = ' aria-current="page"' if current else ""
+    links = "\n        ".join(f'<a href="{prefix}{path}">{name}</a>' for name, path in items)
+    return f"""<div class="yf-drop">
+      <a href="{prefix}{href}"{marked}>{label}</a>
+      <div class="yf-drop-panel">
+        {links}
+      </div>
+    </div>"""
+
+
 def header(prefix: str, active: str, skip: str = "#content") -> str:
-    links = []
-    for key, label, href in NAV:
+    services = dropdown(prefix, "Services", "services/index.html", SERVICES, active == "services")
+    areas = dropdown(prefix, "Service Areas", "service-areas/index.html", AREAS, active == "areas")
+    def link(key: str, label: str, href: str) -> str:
         current = ' aria-current="page"' if key == active else ""
-        links.append(f'<a href="{prefix}{href}"{current}>{label}</a>')
-    nav = "\n        ".join(links)
+        return f'<a href="{prefix}{href}"{current}>{label}</a>'
     return f"""<header class="yf-header">
   <a class="yf-skip" href="{skip}">Skip to content</a>
   <div class="yf-header-bar">
     <a class="yf-logo" href="{prefix}index.html"><img src="{prefix}assets/logo-light.png" alt="Young Flooring"></a>
     <button class="yf-nav-toggle" type="button" aria-expanded="false" aria-controls="yf-nav">Menu</button>
     <nav id="yf-nav" class="yf-nav" aria-label="Primary">
-        {nav}
-        <a class="yf-nav-phone" href="tel:+15025546422">(502) 554-6422</a>
-        <a class="yf-nav-cta" href="{prefix}contact-us/index.html">Free walkthrough</a>
+        {link("home", "Home", "index.html")}
+        {link("about", "About", "about-us/index.html")}
+        {services}
+        {areas}
+        {link("contact", "Contact", "contact-us/index.html")}
+        {link("blog", "Blog", "blog/index.html")}
+        <a class="yf-nav-phone" href="{prefix}calculate-floor-cost/index.html">Cost Calculator</a>
+        <a class="yf-nav-cta" href="tel:+15025546422">Call Us</a>
     </nav>
   </div>
   <div class="yf-accent" aria-hidden="true"></div>
@@ -88,10 +120,12 @@ def footer(prefix: str) -> str:
       <a href="{prefix}contact-us/index.html">Contact</a>
       <a href="{prefix}blog/index.html">Blog</a>
     </nav>
-    <nav aria-label="More">
-      <h2>More</h2>
-      <a href="{prefix}catalog/index.html">Catalog</a>
-      <a href="{prefix}floor-coating-faqs/index.html">Floor coating FAQs</a>
+    <nav aria-label="Service areas">
+      <h2>Service areas</h2>
+      <a href="{prefix}service-areas/kentucky/index.html">Kentucky</a>
+      <a href="{prefix}service-areas/ohio/index.html">Ohio</a>
+      <a href="{prefix}service-areas/indiana/index.html">Indiana</a>
+      <a href="{prefix}service-areas/north-carolina/index.html">North Carolina</a>
     </nav>
   </div>
   <p class="yf-legal">© 2026 Young Flooring. Walkthrough through production restart.</p>
@@ -138,71 +172,130 @@ def home(prefix: str) -> str:
     <section class="yf-hero" aria-label="Introduction">
       <div class="yf-hero-copy">
         <span class="yf-dash" aria-hidden="true"></span>
-        <h1>Find the problem. Plan the fix.</h1>
-        <p>With you from the first walkthrough to production restart.</p>
-        <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Start with a free walkthrough</a>
+        <h1>Industrial and commercial flooring, based in Kentucky.</h1>
+        <p>Young Flooring installs resinous floors for plants, kitchens, and businesses across Kentucky, Ohio, Indiana, and North Carolina.</p>
+        <div class="yf-hero-actions">
+          <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Start with a free walkthrough</a>
+          <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
+        </div>
       </div>
       <figure class="yf-hero-photo">
-        <img src="{prefix}assets/photos/plant.jpg" alt="Wide view of a food-processing room with a trench drain set into a gray resinous floor">
+        <img src="{prefix}assets/photos/plant.jpg" alt="Food-processing room with a trench drain in a gray resinous floor">
         <figcaption>Illustrative food-processing environment</figcaption>
       </figure>
     </section>
   </div>
 
   <div class="yf-wrap">
+    <p class="yf-offer">We offer discounts for military, veterans, and first responders.</p>
+
     <section class="yf-section">
-      <p class="yf-kicker">Our mission</p>
-      <h2>Over 25 years of installation experience</h2>
-      <p class="yf-lead">Our mission is to help customers understand why their floor is failing, choose a solution that fits how they operate, and guide their team from the first walkthrough through installation, final inspection, and return to service.</p>
-      <h2 style="margin-top:36px">What you get at each stage</h2>
+      <p class="yf-kicker">Services</p>
+      <h2>Floors for the way the building actually works</h2>
+      <p class="yf-lead">Industrial and commercial work comes first. We also coat garages, patios, pool decks, and driveways when that is the job.</p>
+      <div class="yf-shots">
+        <a class="yf-shot" href="{prefix}services/index.html">
+          <img src="{prefix}wp-content/uploads/2023/06/industrial-epoxy-floor-1.png" alt="Solid color industrial floor">
+          <div><h3>Industrial</h3><p>Urethane cement and epoxy for wet processing, washdown, and production floors.</p></div>
+        </a>
+        <a class="yf-shot" href="{prefix}services/commercial-coatings/index.html">
+          <img src="{prefix}wp-content/uploads/2023/06/epoxy-comm-kitchen-1.png" alt="Commercial kitchen floor">
+          <div><h3>Commercial</h3><p>Kitchens, plants, and work areas that need a floor you can clean and put back in service.</p></div>
+        </a>
+        <a class="yf-shot" href="{prefix}services/garage-coatings/index.html">
+          <img src="{prefix}wp-content/uploads/2023/06/winston-salem-grey-epoxy-flake-garage-floor-installation.png" alt="Flake garage floor">
+          <div><h3>Garage coatings</h3><p>Flake and solid-color systems for garages that take vehicles, salt, and daily traffic.</p></div>
+        </a>
+        <a class="yf-shot" href="{prefix}services/patio-coatings/index.html">
+          <img src="{prefix}wp-content/uploads/2021/09/epoxy-concrete-patio.jpg" alt="Coated concrete patio">
+          <div><h3>Patios</h3><p>Coatings for patios and outdoor concrete that stay outside the weather.</p></div>
+        </a>
+        <a class="yf-shot" href="{prefix}services/pool-deck-coatings/index.html">
+          <img src="{prefix}wp-content/uploads/2021/09/Pool-Deck-Coatings.jpg" alt="Pool deck coating">
+          <div><h3>Pool decks</h3><p>Textured finishes for pool decks where bare feet and wet concrete meet.</p></div>
+        </a>
+        <a class="yf-shot" href="{prefix}services/driveway-coatings/index.html">
+          <img src="{prefix}wp-content/uploads/2023/06/winston-salem-solid-color-epoxy-industrial-floor-installation.png" alt="Solid color coated concrete">
+          <div><h3>Driveways</h3><p>Coatings for driveways and other concrete that takes cars and weather.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="yf-section">
+      <p class="yf-kicker">Why Young Flooring</p>
+      <h2>A clear price, then a floor you can put back to work</h2>
       <div class="yf-cards">
         <article class="yf-card">
           <span class="yf-tick" aria-hidden="true"></span>
-          <h3>A clear assessment</h3>
-          <p>We document where the floor is failing, what may be causing it, and which areas need attention first.</p>
+          <h3>Upfront pricing</h3>
+          <p>The walkthrough produces a number you can review. No ballpark that changes after the work starts.</p>
         </article>
         <article class="yf-card">
           <span class="yf-tick" aria-hidden="true"></span>
-          <h3>A repair plan you can review</h3>
-          <p>We explain the repair options, the flooring system we recommend, and how the work fits your shutdown window.</p>
+          <h3>Walkthrough to restart</h3>
+          <p>We document the failure, recommend a system, install it, and confirm when each area can return to traffic.</p>
         </article>
         <article class="yf-card">
           <span class="yf-tick" aria-hidden="true"></span>
-          <h3>A clear handoff</h3>
-          <p>We walk the finished floor with your team and confirm when each area can return to traffic, cleaning, and production.</p>
+          <h3>One-year fix</h3>
+          <p>If the coating chips, peels, or blisters within a year of installation, we come back and fix it.</p>
         </article>
       </div>
     </section>
 
     <section class="yf-section">
-      <p class="yf-kicker">Systems</p>
-      <h2>Match the floor to the zone</h2>
-      <p class="yf-lead">Urethane cement where the floor stays wet and hot. Epoxy where moisture and temperature swings are limited.</p>
-      <div class="yf-split">
-        <article class="yf-system">
-          <h3>Urethane cement</h3>
-          <div>
-            <p><strong>Heavy-duty mortar.</strong> Trowel-applied for wet processing and heavy washdown where hot water and rapid temperature changes are routine.</p>
-            <p><strong>Broadcast finish.</strong> Urethane cement with aggregate for added texture in wet production and washdown corridors.</p>
-          </div>
+      <p class="yf-kicker">How it goes</p>
+      <h2>Quote, prepare, install</h2>
+      <div class="yf-cards">
+        <article class="yf-card">
+          <span class="yf-tick" aria-hidden="true"></span>
+          <h3>1. Free on-site quote</h3>
+          <p>We walk the floor, measure the area, and write down the system and the price.</p>
         </article>
-        <article class="yf-system">
-          <h3>Epoxy</h3>
-          <div>
-            <p><strong>High-build coating.</strong> Continuous finish for dry packaging, storage, and corridors with moderate exposure.</p>
-            <p><strong>Broadcast finish.</strong> Aggregate and a compatible seal coat provide added texture for aisles and packaging areas.</p>
-          </div>
+        <article class="yf-card">
+          <span class="yf-tick" aria-hidden="true"></span>
+          <h3>2. Preparation</h3>
+          <p>We mechanically prepare the concrete and complete the repairs the scope calls for.</p>
+        </article>
+        <article class="yf-card">
+          <span class="yf-tick" aria-hidden="true"></span>
+          <h3>3. Applying the system</h3>
+          <p>We install the coating and walk the finished floor with you before it goes back into service.</p>
         </article>
       </div>
-      <a class="yf-btn yf-btn-navy" href="{prefix}services/index.html">See systems and colors</a>
+    </section>
+
+    <section class="yf-section">
+      <p class="yf-kicker">Service area</p>
+      <h2>Kentucky first, then Ohio, Indiana, and North Carolina</h2>
+      <p>Kentucky is home. We also schedule work in Ohio, Indiana, and North Carolina. Cities are named on each state page so you can see whether we travel to yours.</p>
+      <div class="yf-states">
+        <a href="{prefix}service-areas/kentucky/index.html"><strong>Kentucky</strong>Louisville, Lexington, and northern Kentucky.</a>
+        <a href="{prefix}service-areas/ohio/index.html"><strong>Ohio</strong>Cincinnati, Dayton, and Columbus.</a>
+        <a href="{prefix}service-areas/indiana/index.html"><strong>Indiana</strong>Indianapolis, New Albany, and Evansville.</a>
+        <a href="{prefix}service-areas/north-carolina/index.html"><strong>North Carolina</strong>Charlotte, Raleigh, Greensboro, and Winston-Salem.</a>
+      </div>
+    </section>
+
+    <section class="yf-section">
+      <p class="yf-kicker">Past work</p>
+      <h2>Floors we have put down</h2>
+      <div class="yf-gallery">
+        <img src="{prefix}wp-content/uploads/2023/06/winston-salem-solid-color-epoxy-industrial-floor-installation.png" alt="Solid color industrial floor installation">
+        <img src="{prefix}wp-content/uploads/2023/06/epoxy-comm-kitchen-1.png" alt="Commercial kitchen floor coating">
+        <img src="{prefix}wp-content/uploads/2023/06/winston-salem-grey-epoxy-flake-garage-floor-installation.png" alt="Gray flake garage floor">
+      </div>
     </section>
 
     <aside class="yf-cta">
       <div>
         <h2>Start with a free walkthrough</h2>
-        <p>Show us the areas giving your team trouble. We’ll review the conditions with you and put together a free quote.</p>
+        <p>Show us the floor. We will review the conditions with you and put together a quote.</p>
       </div>
-      <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Request a walkthrough</a>
+      <div class="yf-cta-actions">
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Request a walkthrough</a>
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
+      </div>
     </aside>
   </div>
 """
@@ -449,11 +542,193 @@ def contact(prefix: str) -> str:
 """
 
 
+def state_body(prefix: str, name: str, cities: str, focus: str) -> str:
+    return f"""
+  <div class="yf-wrap">
+    <header class="yf-pagehead yf-section">
+      <p class="yf-kicker">{name}</p>
+      <h1>Industrial and commercial flooring in {name}</h1>
+      <p class="yf-lead">{focus} We install urethane cement and epoxy for plants and businesses, and we also coat garages, patios, pool decks, and driveways.</p>
+    </header>
+    <section class="yf-section">
+      <h2>Cities we schedule</h2>
+      <p>{cities}. If your city is not on that list, ask anyway. The walkthrough is how we decide whether the trip makes sense.</p>
+      <div class="yf-cards">
+        <article class="yf-card">
+          <span class="yf-tick" aria-hidden="true"></span>
+          <h3>Industrial and commercial</h3>
+          <p>Wet processing, washdown, kitchens, and production floors. We match the system to the chemicals, heat, and traffic in that room.</p>
+        </article>
+        <article class="yf-card">
+          <span class="yf-tick" aria-hidden="true"></span>
+          <h3>Residential coatings</h3>
+          <p>Garage, patio, pool deck, driveway, and basement coatings when that is the floor in front of us.</p>
+        </article>
+        <article class="yf-card">
+          <span class="yf-tick" aria-hidden="true"></span>
+          <h3>A written price</h3>
+          <p>The on-site quote names the system, the prep, and the price before work is scheduled.</p>
+        </article>
+      </div>
+    </section>
+    <aside class="yf-cta">
+      <div>
+        <h2>Start with a free walkthrough</h2>
+        <p>Tell us the city and what the floor is used for. We will say whether we can be there and what to look at.</p>
+      </div>
+      <div class="yf-cta-actions">
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Request a walkthrough</a>
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
+      </div>
+    </aside>
+  </div>
+"""
+
+
+def areas_index(prefix: str) -> str:
+    return f"""
+  <div class="yf-wrap">
+    <header class="yf-pagehead yf-section">
+      <p class="yf-kicker">Service areas</p>
+      <h1>Kentucky first, then three more states</h1>
+      <p class="yf-lead">Young Flooring is based in Kentucky. We also schedule floors in Ohio, Indiana, and North Carolina.</p>
+    </header>
+    <div class="yf-states">
+      <a href="{prefix}service-areas/kentucky/index.html"><strong>Kentucky</strong>Louisville, Lexington, Florence, and Covington.</a>
+      <a href="{prefix}service-areas/ohio/index.html"><strong>Ohio</strong>Cincinnati, Dayton, and Columbus.</a>
+      <a href="{prefix}service-areas/indiana/index.html"><strong>Indiana</strong>Indianapolis, New Albany, and Evansville.</a>
+      <a href="{prefix}service-areas/north-carolina/index.html"><strong>North Carolina</strong>Charlotte, Raleigh, Greensboro, and Winston-Salem.</a>
+    </div>
+    <aside class="yf-cta">
+      <div>
+        <h2>Not sure if we travel to you?</h2>
+        <p>Send the city. We will tell you if we can schedule the walkthrough.</p>
+      </div>
+      <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Ask about your city</a>
+    </aside>
+  </div>
+"""
+
+
+def calculator(prefix: str) -> str:
+    return f"""
+  <div class="yf-wrap">
+    <header class="yf-pagehead yf-section">
+      <p class="yf-kicker">Cost calculator</p>
+      <h1>A starting number, then a walkthrough</h1>
+      <p class="yf-lead">This uses the per-square-foot rates from our old calculator. It is a starting estimate. The walkthrough confirms the system and the price.</p>
+    </header>
+    <form class="yf-form yf-quote" action="https://formsubmit.co/clay@youngfloorings.com" method="POST">
+      <input type="hidden" name="_subject" value="Cost calculator — Young Flooring">
+      <input type="hidden" name="_cc" value="damian@youngfloorings.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://djmartineau.github.io/young-flooring/thank-you-for-calculating-floor-cost/">
+      <input class="yf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="Starting estimate" value="">
+      <div class="yf-form-row">
+        <label>Industry
+          <select name="Industry" required>
+            <option value="">Select</option>
+            <option>Industrial</option>
+            <option>Commercial</option>
+            <option>Residential</option>
+          </select>
+        </label>
+        <label>Coating
+          <select name="Coating" required>
+            <option value="">Select</option>
+            <option value="Urethane cement" data-rate="12.95">Urethane cement — $12.95 / sq ft</option>
+            <option value="Metallic epoxy" data-rate="12">Metallic epoxy — $12 / sq ft</option>
+            <option value="Flaked epoxy" data-rate="6">Flaked epoxy — $6 / sq ft</option>
+            <option value="Solid color epoxy" data-rate="6">Solid color epoxy — $6 / sq ft</option>
+            <option value="Flaked polyaspartic" data-rate="6">Flaked polyaspartic — $6 / sq ft</option>
+            <option value="Solid color polyaspartic" data-rate="6">Solid color polyaspartic — $6 / sq ft</option>
+            <option value="Concrete polishing" data-rate="4.95">Concrete polishing — $4.95 / sq ft</option>
+          </select>
+        </label>
+      </div>
+      <div class="yf-form-row">
+        <label>Square feet
+          <input name="Square feet" type="number" min="1" step="1" required>
+        </label>
+        <label>Floor location
+          <input name="Floor location" type="text" placeholder="Plant, kitchen, garage, patio">
+        </label>
+      </div>
+      <label>Current floor condition
+        <textarea name="Current floor condition" rows="3" placeholder="Cracks, failed coating, moisture, or a bare slab."></textarea>
+      </label>
+      <div class="yf-form-row">
+        <label>Joints to cover
+          <select name="Joints to cover">
+            <option>Not sure</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </label>
+        <label>Joint length in linear feet
+          <input name="Joint length in linear feet" type="number" min="0" step="1">
+        </label>
+      </div>
+      <label>When do you want it done?
+        <select name="Timeline">
+          <option>As soon as we can schedule</option>
+          <option>Within 2–3 months</option>
+          <option>Within 3–6 months</option>
+          <option>Within 6–12 months</option>
+        </select>
+      </label>
+      <div class="yf-estimate" aria-live="polite">
+        <span>Starting estimate</span>
+        <strong data-estimate>Enter a coating and a floor size.</strong>
+        <p>Joints, curbs, and door width are noted in the email. They are not added to this number.</p>
+      </div>
+      <div class="yf-form-row">
+        <label>Name
+          <input name="Name" type="text" required autocomplete="name">
+        </label>
+        <label>Phone
+          <input name="Phone" type="tel" required autocomplete="tel">
+        </label>
+      </div>
+      <label>Email
+        <input name="Email" type="email" required autocomplete="email">
+      </label>
+      <div class="yf-form-row">
+        <label>State
+          <select name="State" required>
+            <option value="">Select</option>
+            <option>Kentucky</option>
+            <option>Ohio</option>
+            <option>Indiana</option>
+            <option>North Carolina</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Zip code
+          <input name="Zip code" type="text" required autocomplete="postal-code">
+        </label>
+      </div>
+      <button class="yf-btn yf-btn-navy" type="submit">Email this estimate</button>
+      <p class="yf-note">This sends the estimate to Clay and Damian. The first time, Clay has to open a confirmation email from the form service or the messages will not arrive.</p>
+    </form>
+    <aside class="yf-cta">
+      <div>
+        <h2>Want us to look at the floor instead?</h2>
+        <p>A walkthrough is still the way to get a price you can approve.</p>
+      </div>
+      <a class="yf-btn yf-btn-on-navy" href="{prefix}contact-us/index.html">Request a walkthrough</a>
+    </aside>
+  </div>
+"""
+
+
 def write_pages() -> None:
     pages = {
         "index.html": (
-            "Young Flooring — Industrial resinous flooring",
-            "Young Flooring walks the floor with your team, recommends a system, and stays through installation and return to service.",
+            "Young Flooring — Industrial and commercial flooring in Kentucky",
+            "Young Flooring installs industrial and commercial resinous floors from Kentucky, and also schedules work in Ohio, Indiana, and North Carolina.",
             home(""),
             "home",
         ),
@@ -467,7 +742,7 @@ def write_pages() -> None:
             "Systems and colors — Young Flooring",
             "Urethane cement and epoxy systems, illustrative colors, and what Young Flooring evaluates in each plant zone.",
             services("../"),
-            "systems",
+            "services",
         ),
         "contact-us/index.html": (
             "Contact — Young Flooring",
@@ -475,10 +750,47 @@ def write_pages() -> None:
             contact("../"),
             "contact",
         ),
+        "service-areas/index.html": (
+            "Service areas — Young Flooring",
+            "Young Flooring schedules industrial and commercial floors in Kentucky, Ohio, Indiana, and North Carolina.",
+            areas_index("../"),
+            "areas",
+        ),
+        "service-areas/kentucky/index.html": (
+            "Kentucky flooring — Young Flooring",
+            "Industrial and commercial flooring in Kentucky, including Louisville, Lexington, Florence, and Covington.",
+            state_body("../../", "Kentucky", "We schedule Louisville, Lexington, Florence, and Covington", "Kentucky is home."),
+            "areas",
+        ),
+        "service-areas/ohio/index.html": (
+            "Ohio flooring — Young Flooring",
+            "Industrial and commercial flooring in Ohio, including Cincinnati, Dayton, and Columbus.",
+            state_body("../../", "Ohio", "We schedule Cincinnati, Dayton, and Columbus", "Ohio is the next state over from our Kentucky base."),
+            "areas",
+        ),
+        "service-areas/indiana/index.html": (
+            "Indiana flooring — Young Flooring",
+            "Industrial and commercial flooring in Indiana, including Indianapolis, New Albany, and Evansville.",
+            state_body("../../", "Indiana", "We schedule Indianapolis, New Albany, and Evansville", "Indiana shares the Louisville metro, so New Albany is close to home."),
+            "areas",
+        ),
+        "service-areas/north-carolina/index.html": (
+            "North Carolina flooring — Young Flooring",
+            "Industrial and commercial flooring in North Carolina, including Charlotte, Raleigh, Greensboro, and Winston-Salem.",
+            state_body("../../", "North Carolina", "We schedule Charlotte, Raleigh, Greensboro, and Winston-Salem", "North Carolina is part of the travel schedule, not the only place we work."),
+            "areas",
+        ),
+        "calculate-floor-cost/index.html": (
+            "Cost calculator — Young Flooring",
+            "Get a starting floor-coating estimate from Young Flooring. The walkthrough confirms the price.",
+            calculator("../"),
+            "",
+        ),
     }
     for rel, (title, description, body, active) in pages.items():
         path = ROOT / rel
-        prefix = "" if rel == "index.html" else "../"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        prefix = prefix_for(rel)
         path.write_text(document(prefix, active, title, description, body), encoding="utf-8")
         print("wrote", rel)
 
@@ -536,22 +848,41 @@ def patch_legacy(rel: str, text: str) -> str:
     return text
 
 
+def refresh_chrome(rel: str, text: str) -> str:
+    prefix = prefix_for(rel)
+    skip = "#main-content" if 'id="main-content"' in text else "#content"
+    text, had_header = strip_block(text, r'<header\s+class="yf-header"', "</header>")
+    if not had_header:
+        return text
+    fresh = header(prefix, active_for(rel), skip=skip)
+    if '<div id="page-container">' in text:
+        text = text.replace('<div id="page-container">', fresh + "\n" + '<div id="page-container">', 1)
+    else:
+        text = text.replace('<body class="yf-page">', '<body class="yf-page">\n' + fresh, 1)
+    text, _ = strip_block(text, r'<footer\s+class="yf-footer"', "</footer>")
+    return text.replace("</body>", footer(prefix) + "\n</body>", 1)
+
+
 def patch_all() -> None:
+    rebuilt = set(REBUILT)
     files = sorted(ROOT.glob("**/index.html"))
     patched = 0
+    refreshed = 0
     for path in files:
         rel = path.relative_to(ROOT).as_posix()
-        if rel in REBUILT or "/wp-content/" in rel or "/wp-includes/" in rel:
+        if rel in rebuilt or "/wp-content/" in rel or "/wp-includes/" in rel:
             continue
         original = path.read_text(encoding="utf-8", errors="replace")
         if "yf-header" in original and "et-l et-l--header" not in original:
-            continue
-        updated = patch_legacy(rel, original)
+            updated = refresh_chrome(rel, original)
+            refreshed += 1
+        else:
+            updated = patch_legacy(rel, original)
+            patched += 1
         if "et-l et-l--header" in updated:
             raise SystemExit(f"header remained in {rel}")
         path.write_text(updated, encoding="utf-8")
-        patched += 1
-    print("patched", patched)
+    print("patched", patched, "refreshed", refreshed)
 
 
 if __name__ == "__main__":
