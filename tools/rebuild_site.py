@@ -32,7 +32,6 @@ PHOTO = {
     "garage_metallic": UP + "winston-salem-blue-metallic-epoxy-garage-floor-installation.png",
     "retail_decal": UP + "winston-salem-epoxy-flake-with-decal-commercial-retail-floor-installation.png",
     "patio": "wp-content/uploads/2021/09/concrete-patio-columbus-ohio.jpg",
-    "pool": UP + "pool-deck-epoxy-floor-1.png",
 }
 BEFORE_AFTER = {
     "garage_flake": (UP + "young-flooring-garage-epoxy-flake-floor-before.jpg", UP + "young-flooring-garage-epoxy-flake-floor-after.jpg"),
@@ -281,8 +280,8 @@ def home(prefix: str) -> str:
          "Flake and solid-color systems that stand up to hot tires, road salt, and oil."),
         ("Patios", "services/patio-coatings/index.html", PHOTO["patio"], "Coated concrete patio path through landscaping",
          "Slip-resistant coatings for patios and walkways that hold up to sun, rain, and freeze-thaw."),
-        ("Pool decks", "services/pool-deck-coatings/index.html", PHOTO["pool"], "Textured coating on a pool deck",
-         "Textured finishes that stay cooler underfoot and keep their grip when wet."),
+        ("Custom logos", "services/commercial-coatings/index.html", PHOTO["retail_decal"], "Skay Discothèque logo set into a gray flake floor",
+         "Your logo or design set right into the floor. We did this one for Skay Discothèque."),
         ("Driveways and lots", "services/driveway-coatings/index.html", PHOTO["parking"], "Coated parking area with yellow lines and a direction arrow",
          "Coatings and line striping for driveways, parking areas, and other concrete that takes cars and weather."),
     ]
@@ -913,6 +912,7 @@ SERVICE_PAGES = {
             "Breweries and food production",
             "Retail floors and showrooms",
             "Break rooms, kennels, and shops",
+            "Custom logos and designs set into the floor",
         ],
         "options_h2": "Systems we install",
         "options_lead": "One system rarely fits a whole building. We match each area to the heat, chemicals, and traffic it actually sees.",
@@ -934,7 +934,7 @@ SERVICE_PAGES = {
             ("industrial", "Industrial epoxy floor with yellow safety striping"),
             ("kitchen_uc", "Urethane cement floor in a commercial kitchen"),
             ("arrow", "Gray epoxy aisle with a yellow direction arrow"),
-            ("retail_decal", "Retail flake floor with a logo decal"),
+            ("retail_decal", "Skay Discothèque logo set into a gray flake floor"),
             ("kitchen_corridor", "Coated service corridor in a restaurant kitchen"),
         ],
         "faq": [
