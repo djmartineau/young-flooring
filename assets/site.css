@@ -948,14 +948,6 @@ a.yf-shot:hover h3 { color: var(--red); }
   width: 1px;
   overflow: hidden;
 }
-.yf-estimate {
-  background: var(--navy);
-  color: #fff;
-  padding: 20px 22px;
-}
-.yf-estimate span { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
-.yf-estimate strong { font-family: var(--display); font-size: clamp(28px, 3vw, 38px); display: block; margin-top: 4px; }
-.yf-estimate p { color: var(--soft); margin: 6px 0 0; font-size: 15px; }
 
 /* Footer */
 

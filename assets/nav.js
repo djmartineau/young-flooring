@@ -75,29 +75,6 @@
     set();
   });
 
-  var quote = document.querySelector(".yf-quote");
-  if (quote) {
-    var rate = quote.querySelector("[name='Coating']");
-    var size = quote.querySelector("[name='Square feet']");
-    var out = quote.querySelector("[data-estimate]");
-    var hidden = quote.querySelector("[name='Starting estimate']");
-    var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-    var update = function () {
-      var chosen = rate.options[rate.selectedIndex];
-      var each = chosen ? parseFloat(chosen.getAttribute("data-rate")) : NaN;
-      var sqft = parseFloat(size.value);
-      var text = "Enter a coating and a floor size.";
-      if (each > 0 && sqft > 0) {
-        text = money.format(sqft * each);
-      }
-      if (out) out.textContent = text;
-      if (hidden) hidden.value = text;
-    };
-    rate.addEventListener("change", update);
-    size.addEventListener("input", update);
-    quote.addEventListener("submit", update);
-  }
-
   var form = document.querySelector(".yf-form");
   if (!form || form.classList.contains("yf-quote")) return;
   form.addEventListener("submit", function (event) {

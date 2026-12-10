@@ -172,7 +172,7 @@ def header(prefix: str, active: str, skip: str = "#content") -> str:
         {areas}
         {link("contact", "Contact", "contact-us/index.html")}
         {link("blog", "Blog", "blog/index.html")}
-        <a class="yf-nav-phone" href="{prefix}calculate-floor-cost/index.html">Cost Calculator</a>
+        <a class="yf-nav-phone" href="{prefix}calculate-floor-cost/index.html">Free Quote</a>
         <a class="yf-nav-cta" href="{TEL}">Call {PHONE}</a>
     </nav>
   </div>
@@ -199,7 +199,7 @@ def footer(prefix: str) -> str:
       <h2>Company</h2>
       <a href="{prefix}about-us/index.html">About</a>
       <a href="{prefix}services/index.html">Systems and colors</a>
-      <a href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
+      <a href="{prefix}calculate-floor-cost/index.html">Quote form</a>
       <a href="{prefix}blog/index.html">Blog</a>
       <a href="{prefix}contact-us/index.html">Contact</a>
     </nav>
@@ -224,7 +224,6 @@ def business_ld() -> dict:
         "email": EMAIL,
         "description": "Industrial and commercial resinous flooring, plus garage, patio, pool deck, and driveway coatings.",
         "areaServed": [{"@type": "State", "name": name} for name, _ in AREAS],
-        "priceRange": "$$",
     }
 
 
@@ -304,7 +303,7 @@ def home(prefix: str) -> str:
         <p>Professional installation of high-performance resinous flooring systems for businesses across Kentucky, Ohio, Indiana, and North Carolina.</p>
         <div class="yf-actions">
           <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Request a free walkthrough</a>
-          <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Estimate your cost</a>
+          <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Online quote form</a>
         </div>
       </div>
     </div>
@@ -420,7 +419,7 @@ def home(prefix: str) -> str:
       </div>
     </section>
 
-    {cta(prefix, "Start with a free walkthrough", "Show us the floor. We will review the conditions with you and put together a written quote.", ("Request a walkthrough", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
+    {cta(prefix, "Start with a free walkthrough", "Show us the floor. We will review the conditions with you and put together a written quote.", ("Request a walkthrough", "contact-us/index.html"), ("Online quote form", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
   </div>
 """
 
@@ -685,7 +684,7 @@ def state_body(prefix: str, name: str, cities: str, focus: str) -> str:
       </div>
       <div class="yf-cta-actions">
         <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Request a walkthrough</a>
-        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Online quote form</a>
       </div>
     </aside>
   </div>
@@ -721,18 +720,17 @@ def calculator(prefix: str) -> str:
     return f"""
   <div class="yf-wrap">
     <header class="yf-pagehead yf-section">
-      <p class="yf-kicker">Cost calculator</p>
-      <h1>A starting number, then a walkthrough</h1>
-      <p class="yf-lead">This uses the per-square-foot rates from our old calculator. It is a starting estimate. The walkthrough confirms the system and the price.</p>
+      <p class="yf-kicker">Free quote</p>
+      <h1>Tell us about the floor</h1>
+      <p class="yf-lead">Answer a few questions and Clay will follow up with a quote. The walkthrough confirms the system and the price.</p>
     </header>
     <form class="yf-form yf-quote" action="https://formsubmit.co/clay@youngfloorings.com" method="POST">
-      <input type="hidden" name="_subject" value="Cost calculator — Young Flooring">
+      <input type="hidden" name="_subject" value="Quote request — Young Flooring">
       <input type="hidden" name="_cc" value="damian@youngfloorings.com">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="{SITE_URL}thank-you-for-calculating-floor-cost/">
       <input class="yf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
-      <input type="hidden" name="Starting estimate" value="">
       <div class="yf-form-row">
         <label>Industry
           <select name="Industry" required>
@@ -745,13 +743,13 @@ def calculator(prefix: str) -> str:
         <label>Coating
           <select name="Coating" required>
             <option value="">Select</option>
-            <option value="Urethane cement" data-rate="12.95">Urethane cement — $12.95 / sq ft</option>
-            <option value="Metallic epoxy" data-rate="12">Metallic epoxy — $12 / sq ft</option>
-            <option value="Flaked epoxy" data-rate="6">Flaked epoxy — $6 / sq ft</option>
-            <option value="Solid color epoxy" data-rate="6">Solid color epoxy — $6 / sq ft</option>
-            <option value="Flaked polyaspartic" data-rate="6">Flaked polyaspartic — $6 / sq ft</option>
-            <option value="Solid color polyaspartic" data-rate="6">Solid color polyaspartic — $6 / sq ft</option>
-            <option value="Concrete polishing" data-rate="4.95">Concrete polishing — $4.95 / sq ft</option>
+            <option>Urethane cement</option>
+            <option>Metallic epoxy</option>
+            <option>Flaked epoxy</option>
+            <option>Solid color epoxy</option>
+            <option>Flaked polyaspartic</option>
+            <option>Solid color polyaspartic</option>
+            <option>Concrete polishing</option>
           </select>
         </label>
       </div>
@@ -786,11 +784,6 @@ def calculator(prefix: str) -> str:
           <option>Within 6–12 months</option>
         </select>
       </label>
-      <div class="yf-estimate" aria-live="polite">
-        <span>Starting estimate</span>
-        <strong data-estimate>Enter a coating and a floor size.</strong>
-        <p>Joints, curbs, and door width are noted in the email. They are not added to this number.</p>
-      </div>
       <div class="yf-form-row">
         <label>Name
           <input name="Name" type="text" required autocomplete="name">
@@ -817,13 +810,13 @@ def calculator(prefix: str) -> str:
           <input name="Zip code" type="text" required autocomplete="postal-code">
         </label>
       </div>
-      <button class="yf-btn yf-btn-navy" type="submit">Email this estimate</button>
-      <p class="yf-note">This sends the estimate to Clay and Damian. The first time, Clay has to open a confirmation email from the form service or the messages will not arrive.</p>
+      <button class="yf-btn yf-btn-navy" type="submit">Request my quote</button>
+      <p class="yf-note">Your answers go straight to Clay, who will follow up to schedule a walkthrough.</p>
     </form>
     <aside class="yf-cta">
       <div>
         <h2>Want us to look at the floor instead?</h2>
-        <p>A walkthrough is still the way to get a price you can approve.</p>
+        <p>A walkthrough is the way to get a price you can approve.</p>
       </div>
       <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Request a walkthrough</a>
     </aside>
@@ -980,7 +973,7 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
       <p class="yf-lead">{data["lead"]}</p>
       <div class="yf-actions">
         <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Get a free quote</a>
-        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Estimate your cost</a>
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Online quote form</a>
       </div>
     </div>
   </section>
@@ -1065,7 +1058,7 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
       <p class="yf-lead">Based in Kentucky, we install floors across {areas}. Not sure we come to you? <a href="{prefix}contact-us/index.html">Ask us</a>.</p>
     </section>
 
-    {cta(prefix, data["cta"][0], data["cta"][1], ("Request a free quote", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
+    {cta(prefix, data["cta"][0], data["cta"][1], ("Request a free quote", "contact-us/index.html"), ("Online quote form", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
   </div>
 """
     url = url_for(rel)
@@ -1155,8 +1148,8 @@ def write_pages() -> list[str]:
             "areas",
         ),
         "calculate-floor-cost/index.html": (
-            "Floor Coating Cost Calculator | Young Flooring",
-            "Get a starting floor-coating estimate from Young Flooring. The walkthrough confirms the price.",
+            "Request a Floor Coating Quote | Young Flooring",
+            "Tell Young Flooring about your floor and get a free quote. The walkthrough confirms the system and the price.",
             calculator("../"),
             "",
         ),
