@@ -66,7 +66,7 @@
     <header class="yf-pagehead yf-section">
       <p class="yf-kicker">Free quote</p>
       <h1>Tell us about the floor</h1>
-      <p class="yf-lead">Answer a few questions and Clay will follow up with a quote. The walkthrough confirms the system and the price.</p>
+      <p class="yf-lead">Answer a few quick questions. Clay will get back to you with next steps and a free quote.</p>
     </header>
     <form class="yf-form yf-quote" action="https://formsubmit.co/clay@youngfloorings.com" method="POST">
       <input type="hidden" name="_subject" value="Quote request — Young Flooring">
@@ -75,87 +75,67 @@
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://djmartineau.github.io/young-flooring/thank-you-for-calculating-floor-cost/">
       <input class="yf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
-      <div class="yf-form-row">
-        <label>Industry
-          <select name="Industry" required>
-            <option value="">Select</option>
-            <option>Industrial</option>
-            <option>Commercial</option>
-            <option>Residential</option>
-          </select>
+      <fieldset class="yf-fieldset">
+        <legend><span>1</span>About the floor</legend>
+        <div class="yf-form-row">
+          <label>What kind of space?
+            <select name="Space" required>
+              <option value="">Choose one</option>
+              <option>Industrial or manufacturing</option>
+              <option>Commercial or retail</option>
+              <option>Home: garage, basement, patio, or pool deck</option>
+            </select>
+          </label>
+          <label>Floor you are interested in
+            <select name="Floor type">
+              <option>Not sure, recommend one</option>
+              <option>Flake epoxy or polyaspartic</option>
+              <option>Solid color epoxy</option>
+              <option>Metallic epoxy</option>
+              <option>Urethane cement</option>
+              <option>Polished concrete</option>
+            </select>
+          </label>
+        </div>
+        <div class="yf-form-row">
+          <label>About how big is it?
+            <input name="Approximate square feet" type="text" inputmode="numeric" placeholder="e.g. 500 sq ft or two-car garage">
+            <small>A rough guess is fine.</small>
+          </label>
+          <label>When do you want it done?
+            <select name="Timeline">
+              <option>As soon as possible</option>
+              <option>In the next 3 months</option>
+              <option>In 3 to 6 months</option>
+              <option>Just planning ahead</option>
+            </select>
+          </label>
+        </div>
+        <label><span>Anything we should know? <em>(optional)</em></span>
+          <textarea name="Details" rows="3" placeholder="Cracks, peeling coating, moisture, or anything else about the floor."></textarea>
         </label>
-        <label>Coating
-          <select name="Coating" required>
-            <option value="">Select</option>
-            <option>Urethane cement</option>
-            <option>Metallic epoxy</option>
-            <option>Flaked epoxy</option>
-            <option>Solid color epoxy</option>
-            <option>Flaked polyaspartic</option>
-            <option>Solid color polyaspartic</option>
-            <option>Concrete polishing</option>
-          </select>
-        </label>
-      </div>
-      <div class="yf-form-row">
-        <label>Square feet
-          <input name="Square feet" type="number" min="1" step="1" required>
-        </label>
-        <label>Floor location
-          <input name="Floor location" type="text" placeholder="Plant, kitchen, garage, patio">
-        </label>
-      </div>
-      <label>Current floor condition
-        <textarea name="Current floor condition" rows="3" placeholder="Cracks, failed coating, moisture, or a bare slab."></textarea>
-      </label>
-      <div class="yf-form-row">
-        <label>Joints to cover
-          <select name="Joints to cover">
-            <option>Not sure</option>
-            <option>Yes</option>
-            <option>No</option>
-          </select>
-        </label>
-        <label>Joint length in linear feet
-          <input name="Joint length in linear feet" type="number" min="0" step="1">
-        </label>
-      </div>
-      <label>When do you want it done?
-        <select name="Timeline">
-          <option>As soon as we can schedule</option>
-          <option>Within 2–3 months</option>
-          <option>Within 3–6 months</option>
-          <option>Within 6–12 months</option>
-        </select>
-      </label>
-      <div class="yf-form-row">
-        <label>Name
-          <input name="Name" type="text" required autocomplete="name">
-        </label>
-        <label>Phone
-          <input name="Phone" type="tel" required autocomplete="tel">
-        </label>
-      </div>
-      <label>Email
-        <input name="Email" type="email" required autocomplete="email">
-      </label>
-      <div class="yf-form-row">
-        <label>State
-          <select name="State" required>
-            <option value="">Select</option>
-            <option>Kentucky</option>
-            <option>Ohio</option>
-            <option>Indiana</option>
-            <option>North Carolina</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>Zip code
-          <input name="Zip code" type="text" required autocomplete="postal-code">
-        </label>
-      </div>
-      <button class="yf-btn yf-btn-navy" type="submit">Request my quote</button>
-      <p class="yf-note">Your answers go straight to Clay, who will follow up to schedule a walkthrough.</p>
+      </fieldset>
+      <fieldset class="yf-fieldset">
+        <legend><span>2</span>How to reach you</legend>
+        <div class="yf-form-row">
+          <label>Name
+            <input name="Name" type="text" required autocomplete="name">
+          </label>
+          <label>Phone
+            <input name="Phone" type="tel" required autocomplete="tel">
+          </label>
+        </div>
+        <div class="yf-form-row">
+          <label>Email
+            <input name="Email" type="email" required autocomplete="email">
+          </label>
+          <label>Zip code
+            <input name="Zip code" type="text" required inputmode="numeric" autocomplete="postal-code">
+          </label>
+        </div>
+      </fieldset>
+      <button class="yf-btn yf-btn-red" type="submit">Get my free quote</button>
+      <p class="yf-note">Your answers go straight to Clay, who will reach out to talk through the floor and set up a walkthrough. No obligation.</p>
     </form>
     <aside class="yf-cta">
       <div>
