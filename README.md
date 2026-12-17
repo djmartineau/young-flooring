@@ -47,6 +47,6 @@ Rebuilt pages share a small set of classes in `assets/site.css`:
 - Page background is white. The header, footer, hero, and call-to-action panels are navy. Cards are `#eef3f8`.
 - Fonts: Barlow (headings) and Source Sans 3 (body) from Google Fonts.
 - Business name is Young Flooring. Kentucky is the home state. Ohio, Indiana, and North Carolina are also on the schedule.
-- Contact: Clay, (502) 554-6422, clay@youngfloorings.com. Quote form requests also go to damian@youngfloorings.com.
+- Contact: Clay, (502) 554-6422, clay@youngfloorings.com. Cost calculator requests also go to damian@youngfloorings.com.
 
 Color chips on the systems page are named to match the brand sheets and are not physical samples.

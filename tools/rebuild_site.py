@@ -200,7 +200,7 @@ def footer(prefix: str) -> str:
       <h2>Company</h2>
       <a href="{prefix}about-us/index.html">About</a>
       <a href="{prefix}services/index.html">Systems and colors</a>
-      <a href="{prefix}calculate-floor-cost/index.html">Quote form</a>
+      <a href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
       <a href="{prefix}blog/index.html">Blog</a>
       <a href="{prefix}contact-us/index.html">Contact</a>
     </nav>
@@ -305,7 +305,7 @@ def home(prefix: str) -> str:
         <p>Professional installation of high-performance resinous flooring systems for businesses across Kentucky, Ohio, Indiana, and North Carolina.</p>
         <div class="yf-actions">
           <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Request a free walkthrough</a>
-          <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Online quote form</a>
+          <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
         </div>
       </div>
     </div>
@@ -421,7 +421,7 @@ def home(prefix: str) -> str:
       </div>
     </section>
 
-    {cta(prefix, "Start with a free walkthrough", "Show us the floor. We will review the conditions with you and put together a written quote.", ("Request a walkthrough", "contact-us/index.html"), ("Online quote form", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
+    {cta(prefix, "Start with a free walkthrough", "Show us the floor. We will review the conditions with you and put together a written quote.", ("Request a walkthrough", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
   </div>
 """
 
@@ -686,7 +686,7 @@ def state_body(prefix: str, name: str, cities: str, focus: str) -> str:
       </div>
       <div class="yf-cta-actions">
         <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Request a walkthrough</a>
-        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Online quote form</a>
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
       </div>
     </aside>
   </div>
@@ -722,7 +722,7 @@ def calculator(prefix: str) -> str:
     return f"""
   <div class="yf-wrap">
     <header class="yf-pagehead yf-section">
-      <p class="yf-kicker">Free quote</p>
+      <p class="yf-kicker">Cost calculator</p>
       <h1>Tell us about the floor</h1>
       <p class="yf-lead">Answer a few quick questions. Clay will get back to you with next steps and a free quote.</p>
     </header>
@@ -955,7 +955,7 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
       <p class="yf-lead">{data["lead"]}</p>
       <div class="yf-actions">
         <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Get a free quote</a>
-        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Online quote form</a>
+        <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
       </div>
     </div>
   </section>
@@ -1040,7 +1040,7 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
       <p class="yf-lead">Based in Kentucky, we install floors across {areas}. Not sure we come to you? <a href="{prefix}contact-us/index.html">Ask us</a>.</p>
     </section>
 
-    {cta(prefix, data["cta"][0], data["cta"][1], ("Request a free quote", "contact-us/index.html"), ("Online quote form", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
+    {cta(prefix, data["cta"][0], data["cta"][1], ("Request a free quote", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
   </div>
 """
     url = url_for(rel)
@@ -1157,7 +1157,7 @@ def write_pages() -> list[str]:
             "areas",
         ),
         "calculate-floor-cost/index.html": (
-            "Request a Floor Coating Quote | Young Flooring",
+            "Floor Coating Cost Calculator | Young Flooring",
             "Tell Young Flooring about your floor and get a free quote. The walkthrough confirms the system and the price.",
             calculator("../"),
             "",
