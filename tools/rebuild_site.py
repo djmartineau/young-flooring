@@ -67,6 +67,7 @@ REBUILT = {
     "service-areas/indiana/index.html",
     "service-areas/north-carolina/index.html",
     "calculate-floor-cost/index.html",
+    "thank-you-for-calculating-floor-cost/index.html",
 }
 
 STRUCTURAL = {
@@ -227,12 +228,13 @@ def business_ld() -> dict:
     }
 
 
-def document(rel: str, active: str, title: str, description: str, body: str, image: str = "", extra_ld: list | None = None) -> str:
+def document(rel: str, active: str, title: str, description: str, body: str, image: str = "", extra_ld: list | None = None, noindex: bool = False) -> str:
     prefix = prefix_for(rel)
     canonical = url_for(rel)
     og_image = SITE_URL + (image or PHOTO["bays"])
     graph = [business_ld()] + (extra_ld or [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    robots = '\n  <meta name="robots" content="noindex">' if noindex else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,7 +242,7 @@ def document(rel: str, active: str, title: str, description: str, body: str, ima
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
-  <link rel="canonical" href="{canonical}">
+  <link rel="canonical" href="{canonical}">{robots}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Young Flooring">
   <meta property="og:title" content="{esc(title)}">
@@ -722,7 +724,7 @@ def calculator(prefix: str) -> str:
     <header class="yf-pagehead yf-section">
       <p class="yf-kicker">Free quote</p>
       <h1>Tell us about the floor</h1>
-      <p class="yf-lead">Answer a few questions and Clay will follow up with a quote. The walkthrough confirms the system and the price.</p>
+      <p class="yf-lead">Answer a few quick questions. Clay will get back to you with next steps and a free quote.</p>
     </header>
     <form class="yf-form yf-quote" action="https://formsubmit.co/clay@youngfloorings.com" method="POST">
       <input type="hidden" name="_subject" value="Quote request — Young Flooring">
@@ -731,87 +733,67 @@ def calculator(prefix: str) -> str:
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="{SITE_URL}thank-you-for-calculating-floor-cost/">
       <input class="yf-hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
-      <div class="yf-form-row">
-        <label>Industry
-          <select name="Industry" required>
-            <option value="">Select</option>
-            <option>Industrial</option>
-            <option>Commercial</option>
-            <option>Residential</option>
-          </select>
+      <fieldset class="yf-fieldset">
+        <legend><span>1</span>About the floor</legend>
+        <div class="yf-form-row">
+          <label>What kind of space?
+            <select name="Space" required>
+              <option value="">Choose one</option>
+              <option>Industrial or manufacturing</option>
+              <option>Commercial or retail</option>
+              <option>Home: garage, basement, patio, or pool deck</option>
+            </select>
+          </label>
+          <label>Floor you are interested in
+            <select name="Floor type">
+              <option>Not sure, recommend one</option>
+              <option>Flake epoxy or polyaspartic</option>
+              <option>Solid color epoxy</option>
+              <option>Metallic epoxy</option>
+              <option>Urethane cement</option>
+              <option>Polished concrete</option>
+            </select>
+          </label>
+        </div>
+        <div class="yf-form-row">
+          <label>About how big is it?
+            <input name="Approximate square feet" type="text" inputmode="numeric" placeholder="e.g. 500 sq ft or two-car garage">
+            <small>A rough guess is fine.</small>
+          </label>
+          <label>When do you want it done?
+            <select name="Timeline">
+              <option>As soon as possible</option>
+              <option>In the next 3 months</option>
+              <option>In 3 to 6 months</option>
+              <option>Just planning ahead</option>
+            </select>
+          </label>
+        </div>
+        <label><span>Anything we should know? <em>(optional)</em></span>
+          <textarea name="Details" rows="3" placeholder="Cracks, peeling coating, moisture, or anything else about the floor."></textarea>
         </label>
-        <label>Coating
-          <select name="Coating" required>
-            <option value="">Select</option>
-            <option>Urethane cement</option>
-            <option>Metallic epoxy</option>
-            <option>Flaked epoxy</option>
-            <option>Solid color epoxy</option>
-            <option>Flaked polyaspartic</option>
-            <option>Solid color polyaspartic</option>
-            <option>Concrete polishing</option>
-          </select>
-        </label>
-      </div>
-      <div class="yf-form-row">
-        <label>Square feet
-          <input name="Square feet" type="number" min="1" step="1" required>
-        </label>
-        <label>Floor location
-          <input name="Floor location" type="text" placeholder="Plant, kitchen, garage, patio">
-        </label>
-      </div>
-      <label>Current floor condition
-        <textarea name="Current floor condition" rows="3" placeholder="Cracks, failed coating, moisture, or a bare slab."></textarea>
-      </label>
-      <div class="yf-form-row">
-        <label>Joints to cover
-          <select name="Joints to cover">
-            <option>Not sure</option>
-            <option>Yes</option>
-            <option>No</option>
-          </select>
-        </label>
-        <label>Joint length in linear feet
-          <input name="Joint length in linear feet" type="number" min="0" step="1">
-        </label>
-      </div>
-      <label>When do you want it done?
-        <select name="Timeline">
-          <option>As soon as we can schedule</option>
-          <option>Within 2–3 months</option>
-          <option>Within 3–6 months</option>
-          <option>Within 6–12 months</option>
-        </select>
-      </label>
-      <div class="yf-form-row">
-        <label>Name
-          <input name="Name" type="text" required autocomplete="name">
-        </label>
-        <label>Phone
-          <input name="Phone" type="tel" required autocomplete="tel">
-        </label>
-      </div>
-      <label>Email
-        <input name="Email" type="email" required autocomplete="email">
-      </label>
-      <div class="yf-form-row">
-        <label>State
-          <select name="State" required>
-            <option value="">Select</option>
-            <option>Kentucky</option>
-            <option>Ohio</option>
-            <option>Indiana</option>
-            <option>North Carolina</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>Zip code
-          <input name="Zip code" type="text" required autocomplete="postal-code">
-        </label>
-      </div>
-      <button class="yf-btn yf-btn-navy" type="submit">Request my quote</button>
-      <p class="yf-note">Your answers go straight to Clay, who will follow up to schedule a walkthrough.</p>
+      </fieldset>
+      <fieldset class="yf-fieldset">
+        <legend><span>2</span>How to reach you</legend>
+        <div class="yf-form-row">
+          <label>Name
+            <input name="Name" type="text" required autocomplete="name">
+          </label>
+          <label>Phone
+            <input name="Phone" type="tel" required autocomplete="tel">
+          </label>
+        </div>
+        <div class="yf-form-row">
+          <label>Email
+            <input name="Email" type="email" required autocomplete="email">
+          </label>
+          <label>Zip code
+            <input name="Zip code" type="text" required inputmode="numeric" autocomplete="postal-code">
+          </label>
+        </div>
+      </fieldset>
+      <button class="yf-btn yf-btn-red" type="submit">Get my free quote</button>
+      <p class="yf-note">Your answers go straight to Clay, who will reach out to talk through the floor and set up a walkthrough. No obligation.</p>
     </form>
     <aside class="yf-cta">
       <div>
@@ -1091,6 +1073,33 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
     return body, ld
 
 
+def quote_thanks(prefix: str) -> str:
+    reviews = [
+        ("Young Flooring is super professional and the floor looks incredible!! Will definitely use them again!", "Elaine S."),
+        ("The floor turned out fantastic. Our garage looks SO much better!", "Amanda F."),
+        ("These guys know what they're doing. Super job.", "Jacob G."),
+    ]
+    cards = "\n        ".join(
+        f'<article class="yf-card"><p>&ldquo;{quote}&rdquo;</p><p class="yf-note">{name}</p></article>' for quote, name in reviews
+    )
+    return f"""
+  <div class="yf-wrap">
+    <header class="yf-pagehead yf-section">
+      <p class="yf-kicker">Request received</p>
+      <h1>Thanks, we got it.</h1>
+      <p class="yf-lead">Clay will look over the details and reach out soon to talk through the floor and set up a free walkthrough. If you would rather not wait, call him at <a href="{TEL}">{PHONE}</a>.</p>
+    </header>
+    <section class="yf-section">
+      <p class="yf-kicker">What customers say</p>
+      <div class="yf-cards">
+        {cards}
+      </div>
+    </section>
+    {cta(prefix, "While you wait", "See the floors we have put down and the systems we install.", ("See our work", "index.html"), ("Systems and colors", "services/index.html"))}
+  </div>
+"""
+
+
 def write_pages() -> list[str]:
     pages = {
         "index.html": (
@@ -1158,6 +1167,11 @@ def write_pages() -> list[str]:
     for rel, (title, description, body, active) in pages.items():
         write(rel, document(rel, active, title, description, body))
         written.append(rel)
+    write(
+        "thank-you-for-calculating-floor-cost/index.html",
+        document("thank-you-for-calculating-floor-cost/index.html", "", "Thank You | Young Flooring",
+                 "Your quote request was sent to Young Flooring.", quote_thanks("../"), noindex=True),
+    )
     for rel, data in SERVICE_PAGES.items():
         body, ld = service_page(rel, data)
         write(rel, document(rel, "services", data["title"], data["description"], body, PHOTO[data["hero"]], ld))

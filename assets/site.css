@@ -938,7 +938,31 @@ a.yf-shot:hover h3 { color: var(--red); }
 .yf-form input:focus,
 .yf-form textarea:focus,
 .yf-form select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(7, 24, 69, 0.12); }
-.yf-quote { margin-top: clamp(32px, 4vw, 48px); }
+.yf-quote { margin-top: clamp(32px, 4vw, 48px); max-width: 860px; gap: 28px; }
+.yf-fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 16px; min-width: 0; }
+.yf-fieldset legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  margin-bottom: 18px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--navy);
+}
+.yf-fieldset legend span {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 16px;
+}
+.yf-fieldset + .yf-fieldset { margin-top: 8px; }
+.yf-form label small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.yf-form label em { font-style: normal; font-weight: 400; color: var(--muted); }
 .yf-form .yf-btn { margin-top: 6px; }
 .yf-form-status { margin: 0; font-size: 15px; }
 .yf-hp {
