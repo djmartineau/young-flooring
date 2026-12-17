@@ -38,8 +38,8 @@
 
   // Scroll reveal. Grids stagger their children so a row comes in left to right.
   if ("IntersectionObserver" in window && !reduce) {
-    var groups = ".yf-shots, .yf-cards, .yf-steps, .yf-states, .yf-ba-grid, .yf-gallery, .yf-split, .yf-photos, .yf-facts-static, .yf-uses, .yf-swatches";
-    var singles = ".yf-head, .yf-section > .yf-kicker, .yf-section > h2, .yf-section > .yf-lead, .yf-section > p, .yf-cta, .yf-banner, .yf-table-wrap, .yf-faq, .yf-twocol > *, .yf-pagehead > *, .yf-contact > *, .yf-quote";
+    var groups = ".yf-shots, .yf-cards, .yf-steps, .yf-states, .yf-ba-grid, .yf-gallery, .yf-split, .yf-photos, .yf-facts-static, .yf-uses, .yf-swatches, .yf-flakes";
+    var singles = ".yf-head, .yf-article > aside, .yf-section > .yf-kicker, .yf-section > h2, .yf-section > .yf-lead, .yf-section > p, .yf-cta, .yf-banner, .yf-table-wrap, .yf-faq, .yf-twocol > *, .yf-pagehead > *, .yf-contact > *, .yf-quote";
     var items = [];
     document.querySelectorAll(groups).forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (child, i) {
