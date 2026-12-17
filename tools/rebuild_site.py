@@ -421,7 +421,7 @@ def home(prefix: str) -> str:
       </div>
     </section>
 
-    {cta(prefix, "Start with a free walkthrough", "Show us the floor. We will review the conditions with you and put together a written quote.", ("Request a walkthrough", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
+    {cta(prefix, "Start with a free walkthrough", "Show us the floor. We will review the conditions with you and put together a written quote.", ("Request a walkthrough", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call us at " + PHONE + ".")}
   </div>
 """
 
@@ -724,7 +724,7 @@ def calculator(prefix: str) -> str:
     <header class="yf-pagehead yf-section">
       <p class="yf-kicker">Cost calculator</p>
       <h1>Tell us about the floor</h1>
-      <p class="yf-lead">Answer a few quick questions. Clay will get back to you with next steps and a free quote.</p>
+      <p class="yf-lead">Answer a few quick questions. We will get back to you with next steps and a free quote.</p>
     </header>
     <form class="yf-form yf-quote" action="https://formsubmit.co/clay@youngfloorings.com" method="POST">
       <input type="hidden" name="_subject" value="Quote request — Young Flooring">
@@ -793,7 +793,7 @@ def calculator(prefix: str) -> str:
         </div>
       </fieldset>
       <button class="yf-btn yf-btn-red" type="submit">Get my free quote</button>
-      <p class="yf-note">Your answers go straight to Clay, who will reach out to talk through the floor and set up a walkthrough. No obligation.</p>
+      <p class="yf-note">We will reach out to talk through the floor and set up a walkthrough. No obligation.</p>
     </form>
     <aside class="yf-cta">
       <div>
@@ -1027,7 +1027,7 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
           <p class="yf-kicker">Questions</p>
           <h2>Common questions</h2>
         </div>
-        <p class="yf-lead">Something else on your mind? Call Clay at <a href="{TEL}">{PHONE}</a>.</p>
+        <p class="yf-lead">Something else on your mind? Call us at <a href="{TEL}">{PHONE}</a>.</p>
       </div>
       <div class="yf-faq">
         {faq}
@@ -1040,7 +1040,7 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
       <p class="yf-lead">Based in Kentucky, we install floors across {areas}. Not sure we come to you? <a href="{prefix}contact-us/index.html">Ask us</a>.</p>
     </section>
 
-    {cta(prefix, data["cta"][0], data["cta"][1], ("Request a free quote", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call Clay at " + PHONE + ".")}
+    {cta(prefix, data["cta"][0], data["cta"][1], ("Request a free quote", "contact-us/index.html"), ("Cost calculator", "calculate-floor-cost/index.html"), "Or call us at " + PHONE + ".")}
   </div>
 """
     url = url_for(rel)
@@ -1087,7 +1087,7 @@ def quote_thanks(prefix: str) -> str:
     <header class="yf-pagehead yf-section">
       <p class="yf-kicker">Request received</p>
       <h1>Thanks, we got it.</h1>
-      <p class="yf-lead">Clay will look over the details and reach out soon to talk through the floor and set up a free walkthrough. If you would rather not wait, call him at <a href="{TEL}">{PHONE}</a>.</p>
+      <p class="yf-lead">We will look over the details and reach out soon to talk through the floor and set up a free walkthrough. If you would rather not wait, call us at <a href="{TEL}">{PHONE}</a>.</p>
     </header>
     <section class="yf-section">
       <p class="yf-kicker">What customers say</p>
