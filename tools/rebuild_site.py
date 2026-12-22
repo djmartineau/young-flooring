@@ -302,7 +302,7 @@ def home(prefix: str) -> str:
       <div class="yf-hero-copy">
         <p class="yf-kicker">Kentucky · Ohio · Indiana · North Carolina</p>
         <h1>Industrial &amp; Commercial Epoxy Flooring Specialists</h1>
-        <p>Professional installation of high-performance resinous flooring systems for businesses across Kentucky, Ohio, Indiana, and North Carolina.</p>
+        <p>We find the right system for the environment, then walk you through the whole job, from the first look at the floor until it is back in service.</p>
         <div class="yf-actions">
           <a class="yf-btn yf-btn-red" href="{prefix}contact-us/index.html">Request a free walkthrough</a>
           <a class="yf-btn yf-btn-on-navy" href="{prefix}calculate-floor-cost/index.html">Cost calculator</a>
@@ -366,25 +366,40 @@ def home(prefix: str) -> str:
       <div class="yf-head">
         <div>
           <p class="yf-kicker">How it goes</p>
-          <h2>Quote, prepare, install</h2>
+          <h2>From the walkthrough to back on the floor</h2>
         </div>
-        <p class="yf-lead">Three steps, and you know what happens at each one before we start.</p>
+        <p class="yf-lead">Six steps. The walkthrough is where we find the system that fits the room, not pick a product off a list.</p>
       </div>
       <div class="yf-cards">
         <article class="yf-card">
           <span class="yf-num">01</span>
-          <h3>Free on-site quote</h3>
-          <p>We walk the floor, measure the area, and write down the system and the price.</p>
+          <h3>Walkthrough</h3>
+          <p>We come look at the floor with you and see how the space is actually used.</p>
         </article>
         <article class="yf-card">
           <span class="yf-num">02</span>
-          <h3>Preparation</h3>
-          <p>We mechanically prepare the concrete and complete the repairs the scope calls for.</p>
+          <h3>Identify the issue</h3>
+          <p>Moisture, chemicals, heat, traffic, cracks, or drainage. We name what is wearing the floor out.</p>
         </article>
         <article class="yf-card">
           <span class="yf-num">03</span>
-          <h3>Applying the system</h3>
-          <p>We install the coating and walk the finished floor with you before it goes back into service.</p>
+          <h3>The right system</h3>
+          <p>We match the product to that environment, then write down the system, the prep, and the price before any work starts.</p>
+        </article>
+        <article class="yf-card">
+          <span class="yf-num">04</span>
+          <h3>Install</h3>
+          <p>We prepare the concrete, make the repairs, and put the system down. Garages are usually one day. Plants are scheduled around your shutdown.</p>
+        </article>
+        <article class="yf-card">
+          <span class="yf-num">05</span>
+          <h3>Walkthrough and cleaning demo</h3>
+          <p>We walk the finished floor with you, then show you how to clean it.</p>
+        </article>
+        <article class="yf-card">
+          <span class="yf-num">06</span>
+          <h3>Back on the floor</h3>
+          <p>You get a clear time for foot traffic, vehicles, and, in a plant, production.</p>
         </article>
       </div>
     </section>
@@ -431,8 +446,8 @@ def about(prefix: str) -> str:
   <div class="yf-wrap">
     <header class="yf-pagehead yf-section">
       <p class="yf-kicker">About</p>
-      <h1>With you from the first walkthrough to production restart.</h1>
-      <p class="yf-lead">Young Flooring helps a plant understand why a floor is failing, choose a system that fits the work, and get back into production on a schedule the team can plan around.</p>
+      <h1>With you from the first walkthrough to back on the floor.</h1>
+      <p class="yf-lead">We find the right system for the environment, then stay with you until the floor is back in service.</p>
     </header>
 
     <figure class="yf-banner">
@@ -440,49 +455,38 @@ def about(prefix: str) -> str:
     </figure>
 
     <section class="yf-section">
-      <p class="yf-kicker">Walkthrough and scope</p>
-      <h2>Find out what is driving the damage</h2>
-      <p>We walk the floor with maintenance, sanitation, and operations to see where the damage is and what the floor is exposed to during a typical shift.</p>
+      <p class="yf-kicker">How it goes</p>
+      <h2>The same six steps on every floor</h2>
       <div class="yf-steps">
         <article class="yf-step">
-          <h3>Map the visible damage</h3>
-          <p>Record loose tile or coating, cracks, worn traffic lanes, broken drain edges, and places where water collects. Note which areas are getting worse or disrupting production.</p>
+          <span class="yf-num">01</span>
+          <h3>Walkthrough</h3>
+          <p>We walk the floor with the people who use it and see what a typical day does to it. In a plant that is maintenance, sanitation, and operations.</p>
         </article>
         <article class="yf-step">
-          <h3>Look for likely causes</h3>
-          <p>Review the slab and existing floor, drainage, temperature swings, moisture, cleaning chemicals, and forklift routes. Flag any conditions that need testing or further investigation.</p>
+          <span class="yf-num">02</span>
+          <h3>Identify the issue</h3>
+          <p>We map the damage and look for the cause: moisture, drainage, temperature swings, cleaning chemicals, hot tires, or forklift routes. If something needs testing, we say so.</p>
         </article>
         <article class="yf-step">
-          <h3>Compare repair options</h3>
-          <p>Determine where a localized repair or recoat may make sense and where removal, re-sloping, or a full system replacement should be evaluated.</p>
+          <span class="yf-num">03</span>
+          <h3>The right system</h3>
+          <p>We decide where a repair or recoat is enough and where the floor needs a different product. The written scope names the system, the prep, the texture, and the price.</p>
         </article>
         <article class="yf-step">
-          <h3>Put the scope in writing</h3>
-          <p>Show each work area, prep and repair steps, system and texture, details at drains and transitions, and any assumptions that could affect price or timing.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="yf-section">
-      <p class="yf-kicker">Installation and restart</p>
-      <h2>Install it. Walk it. Get back to work.</h2>
-      <p>We coordinate the work with your team and document what each area needs before it comes back into service.</p>
-      <div class="yf-steps">
-        <article class="yf-step">
-          <h3>Plan access and downtime</h3>
-          <p>Confirm the sequence, equipment clearance, isolation of adjacent areas, and points of contact. Build in the selected system’s cure time when planning reopening.</p>
+          <span class="yf-num">04</span>
+          <h3>Install</h3>
+          <p>We plan access and downtime, prepare the concrete, complete the repairs, and install the system. If the slab shows something we did not expect, we review it with you before changing the scope.</p>
         </article>
         <article class="yf-step">
-          <h3>Prepare, repair, and install</h3>
-          <p>Mechanically prepare the concrete, complete the agreed repairs, then install the selected system and finish. Review any unexpected slab conditions and scope changes with your team.</p>
+          <span class="yf-num">05</span>
+          <h3>Walkthrough and cleaning demo</h3>
+          <p>We walk the finished floor against the scope, then show your team how to clean it with the equipment and chemicals you already use.</p>
         </article>
         <article class="yf-step">
-          <h3>Walk the finished work</h3>
-          <p>Review surface texture, visible finish, drain tie-ins, coves, joints, and transitions against the agreed scope. Document any items that need follow-up.</p>
-        </article>
-        <article class="yf-step">
-          <h3>Coordinate the restart</h3>
-          <p>Review release times for foot traffic, forklifts, sanitation washdown, and production as applicable. Share initial cleaning guidance and confirm the handoff with your team.</p>
+          <span class="yf-num">06</span>
+          <h3>Back on the floor</h3>
+          <p>We confirm when foot traffic, vehicles, washdown, and production can return, and we hand the floor back.</p>
         </article>
       </div>
     </section>
@@ -995,10 +999,10 @@ def service_page(rel: str, data: dict) -> tuple[str, list]:
     <section class="yf-section">
       <div class="yf-head">
         <div>
-          <p class="yf-kicker">Process</p>
+          <p class="yf-kicker">Install day</p>
           <h2>How the install goes</h2>
         </div>
-        <p class="yf-lead">The same steps on every job, so you know what is happening and when the floor is ready.</p>
+        <p class="yf-lead">The system is already chosen by the time we arrive. These are the steps on site, and we walk the finished floor with you before it goes back into service.</p>
       </div>
       <div class="yf-cards yf-cards-4">
         {steps}
@@ -1109,7 +1113,7 @@ def write_pages() -> list[str]:
             "home",
         ),
         "about-us/index.html": (
-            "About Young Flooring | Walkthrough to Production Restart",
+            "About Young Flooring | Walkthrough to Back on the Floor",
             "How Young Flooring scopes a failing floor, installs the system, and hands it back for traffic, cleaning, and production.",
             about("../"),
             "about",
