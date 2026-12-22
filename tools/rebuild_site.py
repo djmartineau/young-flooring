@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://djmartineau.github.io/young-flooring/"
-PHONE = "(502) 554-6422"
-TEL = "tel:+15025546422"
+PHONE = "(502) 610-1532"
+TEL = "tel:+15026101532"
 EMAIL = "clay@youngfloorings.com"
 
 UP = "wp-content/uploads/2023/06/"
@@ -220,7 +220,7 @@ def business_ld() -> dict:
         "url": SITE_URL,
         "logo": SITE_URL + "assets/logo-color.png",
         "image": SITE_URL + PHOTO["bays"],
-        "telephone": "+1-502-554-6422",
+        "telephone": "+1-502-610-1532",
         "email": EMAIL,
         "description": "Industrial and commercial resinous flooring, plus garage, patio, pool deck, and driveway coatings.",
         "areaServed": [{"@type": "State", "name": name} for name, _ in AREAS],
@@ -1113,7 +1113,7 @@ def write_pages() -> list[str]:
         ),
         "contact-us/index.html": (
             "Contact Young Flooring | Free Floor Walkthrough",
-            "Request a free walkthrough from Young Flooring. Call (502) 554-6422 or email clay@youngfloorings.com.",
+            "Request a free walkthrough from Young Flooring. Call (502) 610-1532 or email clay@youngfloorings.com.",
             contact("../"),
             "contact",
         ),
